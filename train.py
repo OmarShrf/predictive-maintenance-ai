@@ -1,6 +1,7 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
 df = pd.read_csv("data/ai4i2020.csv")
 
@@ -51,3 +52,20 @@ print("\n--- Training Model ---")
 model.fit(X_train, y_train)
 
 print("Model trained successfully!")
+
+print("\n--- Model Predictions ---")
+
+y_pred = model.predict(X_test)
+
+print("Predicted values:", y_pred[:20])
+print("Actual values:", y_test.values[:20])
+
+print("\n--- Model Evaluation ---")
+
+print("Accuracy:", accuracy_score(y_test, y_pred) * 100)
+
+print("\n--- Classification Report ---")
+print(classification_report(y_test, y_pred))
+
+print("\n--- Confusion Matrix ---")
+print(confusion_matrix(y_test, y_pred))
