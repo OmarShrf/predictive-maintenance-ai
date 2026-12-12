@@ -2,6 +2,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+import joblib
 
 df = pd.read_csv("data/ai4i2020.csv")
 
@@ -69,3 +70,7 @@ print(classification_report(y_test, y_pred))
 
 print("\n--- Confusion Matrix ---")
 print(confusion_matrix(y_test, y_pred))
+
+joblib.dump(model, "models/random_forest.pkl")
+
+print("\nModel saved successfully!")
